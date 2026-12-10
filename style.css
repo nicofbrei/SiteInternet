@@ -139,7 +139,8 @@ hr {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 600px;
+    max-width: 600px;
+    width: 100%;
 }
 
 #navegador a {
@@ -167,6 +168,16 @@ hr {
     background: #59a5e4;
     color: #001025;
     font-style: normal;
+}
+
+@media (max-width: 750px) {
+    #navegador {
+        display: block;
+        line-height: 32px;
+    }
+    #navegador a {
+        margin: 0 15px 0 15px;
+    }
 }
 
 #autor {
@@ -211,13 +222,25 @@ li b {
 }
 
 td img {
-    height: 100px;
+    height: 106px;
     width: auto;
     border-radius: 0;
     background: none;
     padding: 0;
     margin: 0;
     box-shadow: none;
+    border: none;
+    display: inline;
+}
+
+#container-tabela {
+    width: 100vw;
+    overflow: scroll;
+    margin-left: -10vw;
+}
+
+#container-tabela::-webkit-scrollbar {
+  display: none;
 }
 
 table {
@@ -226,6 +249,7 @@ table {
     border-spacing: 0;
     border: solid 1px #fff;
     box-shadow: 0 0 30px #257BC1;
+    width: 800px;
 }
 
 table tr th,
@@ -240,6 +264,13 @@ table tr th {
 
 table .coluna th {
     width: 100px;
+    height: 36px;
+}
+
+table td {
+    width: 128px;
+    height: 106px;
+    text-align: center;
 }
 
 /* FOOTER */
@@ -276,11 +307,24 @@ table .coluna th {
     flex-direction: row;
 }
 
+
 fieldset {
-    padding: 20px 55px 20px 70px;
+    padding: 20px 60px 20px 60px;
     margin-bottom: 30px;
-    width: 357px;
+    width: 300px;
 }
+
+@media (max-width: 1230px) {
+    #formulario {
+        flex-direction: column;
+    }
+    fieldset {
+        max-width: 600px;
+        width: 60vw;
+
+    }
+}
+
 
 legend {
     font-family: Tahoma;
@@ -299,7 +343,6 @@ form {
 
 form label {
     color: #fff;
-    margin-left: -15px;
     margin-top: 20px;
 }
 
@@ -324,7 +367,7 @@ input[type="text"] {
     padding-left: 10px;
     padding-right: 10px;
     margin: 10px;
-    margin-left: 0;
+    margin-left: 15px;
     font-family: monospace;
     width: 301px;
 }
@@ -344,7 +387,7 @@ select {
     padding-left: 10px;
     padding-right: 10px;
     margin: 10px;
-    margin-left: 0;
+    margin-left: 15px;
     font-family: monospace;
     width: 325px;
 }
@@ -469,4 +512,17 @@ button:hover {
     border-radius: 0;
     box-shadow: none;
     margin: 0;
+}
+
+#card-medalhas {
+    gap: 20px;
+    width: 350px;
+}
+
+@media(max-width: 1050px) {
+    .card, #card-medalhas {
+        float: none;
+        width: calc(80vw - 80px - 4px);
+        margin: 0;
+    }
 }
